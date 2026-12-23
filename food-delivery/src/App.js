@@ -1,16 +1,20 @@
-import logo from './logo.svg';
-import './App.css';
+// import logo from './logo.svg';
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
-import RestaurantMenu from './components/RestaurantMenu';
+import './App.css';
+import RestaurantMenu from './components/RestaurantMenu/RestaurantMenu';
+import Home from './components/Home/Home';
 
 function App() {
   return (
     <BrowserRouter>
-      <nav>
-        <Link to="/restaurant-menu">Restaurant Menu</Link>
-      </nav>
+      <header className="navbar">
+        <span className="brand">RevDash</span>
+        <nav className="nav-links">
+          <Link to="/">Home</Link>
+        </nav>
+      </header>
       <Routes>
-        <Route path="/restaurant-menu" element={<RestaurantMenu />}></Route>
+        <Route path="/" element={<Home />} />
       </Routes>
     </BrowserRouter>
   );

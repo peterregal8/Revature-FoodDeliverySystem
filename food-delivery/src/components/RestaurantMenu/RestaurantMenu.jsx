@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getDishesByRestaurantId } from "../services/DishesService";
+import { getDishesByRestaurantId } from "../../services/DishesService";
 import { Link } from 'react-router-dom';
 import "./RestaurantMenu.css"
 

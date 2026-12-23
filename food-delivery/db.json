@@ -1,0 +1,215 @@
+{
+    "restaurants": [
+      {
+        "id": 1,
+        "name": "Bella Napoli",
+        "address": "45 Oak Ave",
+        "city": "Sacramento",
+        "state": "CA",
+        "cuisine": "Italian",
+        "rating": 4.6,
+        "priceCategory": 3,
+        "imageUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "id": 2,
+        "name": "Curry House",
+        "address": "123 Main St",
+        "city": "Davis",
+        "state": "CA",
+        "cuisine": "Indian",
+        "rating": 4.3,
+        "priceCategory": 2,
+        "imageUrl": "https://images.unsplash.com/photo-1667388969250-1c7220bf3f37?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "id": 3,
+        "name": "Casa Verde",
+        "address": "810 River Rd",
+        "city": "Austin",
+        "state": "TX",
+        "cuisine": "Mexican",
+        "rating": 4.1,
+        "priceCategory": 1,
+        "imageUrl": "https://images.unsplash.com/photo-1613274554329-70f997f5789f?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "id": 4,
+        "name": "Sakura Table",
+        "address": "27 Harbor Way",
+        "city": "Seattle",
+        "state": "WA",
+        "cuisine": "Japanese",
+        "rating": 4.8,
+        "priceCategory": 3,
+        "imageUrl": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=800&q=80"
+      }
+    ],
+    "dishes": [
+      {
+        "id": 1,
+        "restaurantId": 1,
+        "name": "Margherita Pizza",
+        "description": "Tomato, mozzarella and fresh basil.",
+        "calories": 800,
+        "category": "entree",
+        "cuisine": "Italian",
+        "price": 14.99,
+        "vegetarian": true,
+        "glutenFree": false,
+        "imageUrl": "https://images.unsplash.com/photo-1772494047915-79042d21eb09?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "id": 2,
+        "restaurantId": 1,
+        "name": "Spaghetti Carbonara",
+        "description": "Spaghetti with egg, cheese and cured pork.",
+        "calories": 750,
+        "category": "entree",
+        "cuisine": "Italian",
+        "price": 17.5,
+        "vegetarian": false,
+        "glutenFree": false,
+        "imageUrl": "https://images.unsplash.com/photo-1633337474564-1d9478ca4e2e?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "id": 3,
+        "restaurantId": 1,
+        "name": "Tiramisu",
+        "description": "Coffee-soaked ladyfingers with mascarpone and cocoa.",
+        "calories": 450,
+        "category": "dessert",
+        "cuisine": "Italian",
+        "price": 8.5,
+        "vegetarian": true,
+        "glutenFree": false,
+        "imageUrl": "https://images.unsplash.com/photo-1766232333746-b0a2697d6d0d?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "id": 4,
+        "restaurantId": 2,
+        "name": "Chicken Tikka Masala",
+        "description": "Grilled chicken in a creamy spiced tomato sauce.",
+        "calories": 650,
+        "category": "entree",
+        "cuisine": "Indian",
+        "price": 15.99,
+        "vegetarian": false,
+        "glutenFree": true,
+        "imageUrl": "https://images.unsplash.com/photo-1742599361574-6fb156181466?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "id": 5,
+        "restaurantId": 2,
+        "name": "Dal Makhani",
+        "description": "Slow-cooked black lentils with butter and cream.",
+        "calories": 500,
+        "category": "entree",
+        "cuisine": "Indian",
+        "price": 12.99,
+        "vegetarian": true,
+        "glutenFree": true,
+        "imageUrl": "https://images.unsplash.com/photo-1788601988466-9f361c34c6cb?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "id": 6,
+        "restaurantId": 2,
+        "name": "Mango Lassi",
+        "description": "Chilled yogurt drink blended with mango.",
+        "calories": 250,
+        "category": "drink",
+        "cuisine": "Indian",
+        "price": 4.99,
+        "vegetarian": true,
+        "glutenFree": true,
+        "imageUrl": "https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "id": 7,
+        "restaurantId": 3,
+        "name": "Beef Tacos",
+        "description": "Three corn tortillas with beef, onion and cilantro.",
+        "calories": 550,
+        "category": "entree",
+        "cuisine": "Mexican",
+        "price": 11.5,
+        "vegetarian": false,
+        "glutenFree": true,
+        "imageUrl": "https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "id": 8,
+        "restaurantId": 3,
+        "name": "Guacamole and Chips",
+        "description": "Mashed avocado with lime and corn tortilla chips.",
+        "calories": 600,
+        "category": "appetizer",
+        "cuisine": "Mexican",
+        "price": 7.99,
+        "vegetarian": true,
+        "glutenFree": true,
+        "imageUrl": "https://images.unsplash.com/photo-1680992071073-cb1696ba8d3e?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "id": 9,
+        "restaurantId": 3,
+        "name": "Churros",
+        "description": "Fried dough dusted with sugar.",
+        "calories": 400,
+        "category": "dessert",
+        "cuisine": "Mexican",
+        "price": 6.5,
+        "vegetarian": true,
+        "glutenFree": false,
+        "imageUrl": "https://images.unsplash.com/photo-1767489386700-cb3dbcbab13d?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "id": 10,
+        "restaurantId": 4,
+        "name": "Pork Ramen",
+        "description": "Noodles in broth with pork, egg and green onion.",
+        "calories": 700,
+        "category": "entree",
+        "cuisine": "Japanese",
+        "price": 15.5,
+        "vegetarian": false,
+        "glutenFree": false,
+        "imageUrl": "https://images.unsplash.com/photo-1779453873118-0321c47aa1fd?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "id": 11,
+        "restaurantId": 4,
+        "name": "Salmon Avocado Roll",
+        "description": "Salmon and avocado sushi roll with soy sauce.",
+        "calories": 350,
+        "category": "entree",
+        "cuisine": "Japanese",
+        "price": 10.99,
+        "vegetarian": false,
+        "glutenFree": false,
+        "imageUrl": "https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        "id": 12,
+        "restaurantId": 4,
+        "name": "Matcha Mochi Dessert",
+        "description": "Matcha dessert with chewy rice balls and nuts.",
+        "calories": 300,
+        "category": "dessert",
+        "cuisine": "Japanese",
+        "price": 7.5,
+        "vegetarian": true,
+        "glutenFree": true,
+        "imageUrl": "https://images.unsplash.com/photo-1763469024755-a19c6a13ef11?auto=format&fit=crop&w=800&q=80"
+      }
+    ],
+    "users": [
+      {
+        "id": 1,
+        "email": "test@example.com",
+        "password": "test123",
+        "name": "Test User"
+      }
+    ],
+    "orders": []
+  }
