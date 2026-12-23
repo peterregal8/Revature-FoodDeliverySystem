@@ -1,0 +1,9 @@
+import axios from 'axios';
+
+const API_URL = 'http://localhost:3001';
+
+export const getFirstRestaurant = async () => {
+    const response = await axios.get(`${API_URL}/restaurants/1`);
+    return response.data;
+}
+
