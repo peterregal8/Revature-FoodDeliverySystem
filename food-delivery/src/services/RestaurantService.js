@@ -7,3 +7,8 @@ export const getFirstRestaurant = async () => {
     return response.data;
 }
 
+export const getRestaurantById = async (id) => {
+    const response = await axios.get(`${API_URL}/restaurants/${id}`);
+    return response.data;
+}
+

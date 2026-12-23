@@ -15,6 +15,7 @@ function App() {
       </header>
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/restaurants/:restaurantId" element={<RestaurantMenu />} />
       </Routes>
     </BrowserRouter>
   );
