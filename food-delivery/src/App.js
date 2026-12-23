@@ -12,12 +12,12 @@ function App() {
         <span className="brand">RevDash</span>
         <nav className="nav-links">
           <Link to="/">Home</Link>
-          <Link to="/Restaurants">Restaurants</Link>
+          <Link to="/restaurants">Restaurants</Link>
         </nav>
       </header>
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/Restaurants" element={<Restaurants />} />
+        <Route path="/restaurants" element={<Restaurants />} />
       </Routes>
     </BrowserRouter>
   );
