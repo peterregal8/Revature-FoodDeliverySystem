@@ -7,6 +7,11 @@
   border-bottom: 1px solid #ddd;
 }
 
+.navbar .brand {
+  color: inherit;
+  text-decoration: none;
+}
+
 .brand { font-weight: bold; font-size: 1.25rem; }
 
 .nav-links {

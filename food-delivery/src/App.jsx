@@ -10,9 +10,8 @@ function App() {
   return (
     <BrowserRouter>
       <header className="navbar">
-        <span className="brand">RevDash</span>
+        <Link to="/" className="brand">RevDash</Link>
         <nav className="nav-links">
-          <Link to="/">Home</Link>
           <Link to="/restaurants">Restaurants</Link>
         </nav>
       </header>
