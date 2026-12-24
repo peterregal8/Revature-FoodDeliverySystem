@@ -11,6 +11,7 @@ function Restaurants({ restaurants = [], loading = false, error = '' }) {
             {restaurants.length === 0 && (
                 <p>No restaurants matched your selected filters.</p>
             )}
+            {error && <p role="alert">{error}</p>}
             <div className='restaurants-grid'>
                 {restaurants.map((restaurant) => (
                 <Link key={restaurant.id} to={`/restaurants/${restaurant.id}`} className="restaurant-card">
