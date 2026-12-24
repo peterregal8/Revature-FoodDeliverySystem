@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { getRestaurantById } from "../../services/RestaurantService";
-import { getDishesByRestaurantId } from "../../services/DishesService";
+import { getDishesByRestaurantId } from "../../services/DishService";
 import { Link, useParams } from 'react-router-dom';
 import "./RestaurantMenu.css"
 
@@ -25,10 +25,10 @@ function DishCard(props) {
     return (
         <div className="dish-card">
             <img src={dish.imageUrl}></img>
-            <Link to={`/dishes/${dish.id}`}>
+            <Link to={`/restaurants/${dish.restaurantId}/dishes/${dish.id}`}>
                 <h3>{dish.name}</h3>
                 <p>{dish.category.charAt(0).toUpperCase() + dish.category.slice(1)} · {dish.cuisine} · ${dish.price.toFixed(2)}</p>
-                <p>{dish.calories} calories {dish.vegetarian && "· Vegetarian"} {dish.gluten_free && "· Gluten-Free"}</p>
+                <p>{dish.calories} calories {dish.vegetarian && "· Vegetarian"} {dish.glutenFree && "· Gluten-Free"}</p>
             </Link>
         </div>
     );
