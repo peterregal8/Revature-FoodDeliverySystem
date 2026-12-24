@@ -50,6 +50,7 @@ function DishDetails() {
                             </p>
                         )}
                         <p className="dish-price">${dish.price.toFixed(2)}</p>
+                        {/* Adding to cart, not ready for this yet */}
                         {/* <button type="button" onClick={handleAddToCart}>Add to cart</button> */}
                         {/* <p role="status">{added && 'Added to cart.'}</p> */}
                     </div>
