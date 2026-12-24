@@ -26,7 +26,7 @@ function Home() {
     return (
         <main className="home">
             <h1>Welcome to RevDash!</h1>
-            <Link to="/restaurants">Browse all restaurants</Link>
+            <Link to="/restaurants">Browse all Restaurants</Link>
 
             <h2>Top Restaurant</h2>
             {loading && <p>Loading...</p>}
