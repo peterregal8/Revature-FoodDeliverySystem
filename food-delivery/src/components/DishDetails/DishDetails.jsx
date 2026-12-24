@@ -31,13 +31,13 @@ function DishDetails() {
 
     return (
         <main className="dish-details">
-            <Link to={`/restaurants/${restaurantId}/dishes`}>← Back to menu</Link>
+            <Link to={`/restaurants/${restaurantId}`}>← Back to menu</Link>
 
             {loading && <p>Loading...</p>}
             {error && <p role="alert">{error}</p>}
 
             {dish && (
-                <article className="dish-card">
+                <article className="dish-detail-card">
                     <img src={dish.imageUrl} alt={dish.name} />
                     <div className="dish-info">
                         <h1>{dish.name}</h1>
@@ -46,12 +46,12 @@ function DishDetails() {
                         {(dish.vegetarian || dish.glutenFree) && (
                             <p className="dish-tags">
                                 {dish.vegetarian && <span>Vegetarian</span>}
-                                {dish.glutenFree && <span>Gluten-free</span>}
+                                {dish.glutenFree && <span>Gluten-Free</span>}
                             </p>
                         )}
                         <p className="dish-price">${dish.price.toFixed(2)}</p>
                         {/* <button type="button" onClick={handleAddToCart}>Add to cart</button> */}
-                        <p role="status">{added && 'Added to cart.'}</p>
+                        {/* <p role="status">{added && 'Added to cart.'}</p> */}
                     </div>
                 </article>
             )}
