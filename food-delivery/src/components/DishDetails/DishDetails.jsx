@@ -2,12 +2,14 @@ import { useState, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import './DishDetails.css';
 import { getDishById } from '../../services/DishService';
+import NotFound from '../NotFound/NotFound';
 
 function DishDetails() {
     const { restaurantId, dishId } = useParams();
     const [dish, setDish] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
+    const [notFound, setNotFound] = useState(false);
     const [added, setAdded] = useState(false);
 
     useEffect(() => {
@@ -15,19 +17,25 @@ function DishDetails() {
             try {
                 const data = await getDishById(dishId);
                 if (String(data.restaurantId) !== restaurantId) {
-                    setError('This dish is not on this restaurant\'s menu');
+                    setNotFound(true);
                 } else {
                     setDish(data);
                 }
             } catch (err) {
-                console.error(err);
-                setError('Could not load the dish.');
+                if (err.response?.status === 404) {
+                    setNotFound(true);
+                } else {
+                    console.error(err);
+                    setError('Could not load the dish.');
+                }
             } finally {
                 setLoading(false);
             }
         };
         loadDish();
     }, [restaurantId, dishId]);
+
+    if (notFound) return <NotFound/>;
 
     return (
         <main className="dish-details">
