@@ -12,3 +12,8 @@ export const getRestaurantById = async (id) => {
     return response.data;
 }
 
+export const getAllRestaurants = async() => {
+    const response = await axios.get(`${API_URL}/restaurants`);
+    return response.data;
+}
+
