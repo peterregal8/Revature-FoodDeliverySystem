@@ -1,34 +1,16 @@
-import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import './Restaurants.css';
-import { getAllRestaurants } from "../../services/RestaurantService";
+import withRestaurantFilter from './withRestaurantFilter';
 
-
-function Restaurants() {
-    const [restaurants, setRestaurants] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState('');
+function Restaurants({ restaurants = [], loading = false, error = '' }) {
     
-    useEffect(() => {
-            const getRestaurants = async () => {
-                try {
-                    const restaurants = await getAllRestaurants();
-                    setRestaurants(restaurants || []);
-                } catch (err) {
-                    console.error(err);
-                    setError('Could not load restaurants.');
-                } finally {
-                    setLoading(false);
-                }
-            };
-            getRestaurants();
-        }, []);
-
     return (
         <main className="restaurants">
             <h1>Restaurants List</h1>
             {loading && <p>Loading...</p>}
-            {error && <p role="alert">{error}</p>}
+            {restaurants.length === 0 && (
+                <p>No restaurants matched your selected filters.</p>
+            )}
             <div className='restaurants-grid'>
                 {restaurants.map((restaurant) => (
                 <Link key={restaurant.id} to={`/restaurants/${restaurant.id}`} className="restaurant-card">
@@ -44,4 +26,5 @@ function Restaurants() {
     );
 }
 
-export default Restaurants
+// Wrap Restaurants with the HOC so any route rendering <Restaurants /> gets filtering & sorting automatically
+export default withRestaurantFilter(Restaurants);
