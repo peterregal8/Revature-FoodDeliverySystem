@@ -14,6 +14,7 @@ function withRestaurantFilter(WrappedComponent) {
     const [minRating, setMinRating] = useState('');
     const [selectedPrice, setSelectedPrice] = useState('');
     const [sortBy, setSortBy] = useState('');
+    const [search, setSearch] = useState('');
 
     // Fetch from DB once on mount and populate both states
     useEffect(() => {
@@ -36,6 +37,10 @@ function withRestaurantFilter(WrappedComponent) {
     // Update `restaurants` state whenever filters, sort option, or master data change
     useEffect(() => {
       let updatedList = [...allRestaurants];
+      
+      if (search) {
+        updatedList = updatedList.filter((r) => (r.name.toLowerCase().includes(search.toLowerCase().trim())));
+      }
 
       if (selectedCuisine) {
         updatedList = updatedList.filter((r) => r.cuisine === selectedCuisine);
@@ -60,7 +65,7 @@ function withRestaurantFilter(WrappedComponent) {
       }
 
       setRestaurants(updatedList);
-    }, [allRestaurants, selectedCuisine, minRating, selectedPrice, sortBy]);
+    }, [allRestaurants, selectedCuisine, minRating, selectedPrice, sortBy, search]);
 
     const cuisines = [
       ...new Set(allRestaurants.map((r) => r.cuisine).filter(Boolean)),
@@ -71,6 +76,7 @@ function withRestaurantFilter(WrappedComponent) {
       setMinRating('');
       setSelectedPrice('');
       setSortBy('');
+      setSearch('');
       setRestaurants(allRestaurants);
     };
 
@@ -121,6 +127,13 @@ function withRestaurantFilter(WrappedComponent) {
             <option value="rating">Rating (High to Low)</option>
             <option value="priceCategory">Price (Low to High)</option>
           </select>
+
+          <input 
+          type='text' 
+          placeholder='Search restaurants' 
+          value = {search} 
+          onChange={(e) => setSearch(e.target.value)}
+          />
 
           <button type="button" onClick={handleReset}>
             Reset
