@@ -5,6 +5,7 @@ import RestaurantMenu from './components/RestaurantMenu/RestaurantMenu';
 import Home from './components/Home/Home';
 import DishDetails from './components/DishDetails/DishDetails';
 import Restaurants from './components/Restaurants/Restaurants';
+import NotFound from './components/NotFound/NotFound';
 
 function App() {
   return (
@@ -20,6 +21,7 @@ function App() {
         <Route path="/restaurants/:restaurantId/dishes/:dishId" element={<DishDetails/>} />
         <Route path="/restaurants" element={<Restaurants />} />
         <Route path="/restaurants/:restaurantId" element={<RestaurantMenu />} />
+        <Route path="*" element={<NotFound/>} />
       </Routes>
     </BrowserRouter>
   );
